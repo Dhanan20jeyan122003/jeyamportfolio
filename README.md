@@ -79,5 +79,5 @@ pnpm run dev
 
 ## 🌍 Deployment
 - **Frontend:** Hosted on [Vercel](https://vercel.com/) for fast edge delivery.
-- **Backend:** Hosted on [Render](https://render.com/) as a Node Web Service.
+- **Backend:** Hosted on [Vercel](https://vercel.com/) as a Node Web Service.
 *(Remember to update environment variables on both platforms when deploying!)*

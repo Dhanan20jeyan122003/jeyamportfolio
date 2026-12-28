@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-interface Message {
+export interface Message {
   role: 'user' | 'ai';
   content: string;
 }
@@ -14,6 +14,7 @@ interface ChatState {
   addMessage: (message: Message) => void;
   updateLastMessage: (content: string) => void;
   setStreaming: (isStreaming: boolean) => void;
+  clearMessages: () => void;
 }
 
 export const useChatStore = create<ChatState>((set) => ({
@@ -23,12 +24,12 @@ export const useChatStore = create<ChatState>((set) => ({
   toggleChat: () => set((state) => ({ isOpen: !state.isOpen })),
   setIsOpen: (isOpen) => set({ isOpen }),
   addMessage: (message) => set((state) => ({ messages: [...state.messages, message] })),
+  // Replace the last message with a new object (the old version mutated it in place, so React could miss updates)
   updateLastMessage: (content) => set((state) => {
-    const newMessages = [...state.messages];
-    if (newMessages.length > 0) {
-      newMessages[newMessages.length - 1].content += content;
-    }
-    return { messages: newMessages };
+    if (state.messages.length === 0) return state;
+    const last = state.messages[state.messages.length - 1];
+    return { messages: [...state.messages.slice(0, -1), { ...last, content: last.content + content }] };
   }),
-  setStreaming: (isStreaming) => set({ isStreaming })
+  setStreaming: (isStreaming) => set({ isStreaming }),
+  clearMessages: () => set({ messages: [] }),
 }));

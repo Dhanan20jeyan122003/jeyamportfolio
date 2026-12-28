@@ -1,13 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Space_Mono, Inter } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import "./portfolio.css";
 import Cursor from "@/components/Cursor";
 import StructuredData from "@/components/StructuredData";
 import { getSiteUrl } from "@/lib/siteUrl";
 
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", weight: ["500", "700"] });
-const spaceMono = Space_Mono({ subsets: ["latin"], variable: "--font-space-mono", weight: ["400", "700"] });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["400", "500", "600"] });
+// Headings: Bricolage Grotesque (bold, characterful); body: DM Sans (friendly, very readable); labels/code: JetBrains Mono.
+// All three are variable fonts, self-hosted by next/font (no request to Google at runtime).
+const displayFont = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const bodyFont = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const monoFont = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 const siteUrl = getSiteUrl();
 
@@ -120,11 +123,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // Font variables live on <html> so the :root design tokens in portfolio.css can use them.
+    // suppressHydrationWarning: the inline script below may add a class before React hydrates.
+    <html lang="en" className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`} suppressHydrationWarning>
       <head>
         <StructuredData />
+        {/* skip the intro animation on repeat visits in the same session, before first paint */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(sessionStorage.getItem('pf-intro-seen'))document.documentElement.classList.add('no-intro')}catch(e){}",
+          }}
+        />
       </head>
-      <body className={`${spaceGrotesk.variable} ${spaceMono.variable} ${inter.variable}`}>
+      <body>
         <div className="grain"></div>
         <Cursor />
         <div className="bg-blobs">

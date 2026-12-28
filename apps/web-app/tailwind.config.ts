@@ -19,9 +19,11 @@ const config: Config = {
         line: "var(--line)",
       },
       fontFamily: {
-        grotesk: ["Space Grotesk", "sans-serif"],
-        mono: ["Space Mono", "monospace"],
-        sans: ["Inter", "sans-serif"],
+        // next/font registers the fonts under generated names and exposes them as CSS variables,
+        // so we must reference the variables (plain "Space Grotesk" never matched -> visitors saw Arial).
+        grotesk: ["var(--font-display)", "Segoe UI", "-apple-system", "BlinkMacSystemFont", "system-ui", "Roboto", "Helvetica Neue", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "Cascadia Mono", "SF Mono", "Menlo", "Consolas", "monospace"],
+        sans: ["var(--font-body)", "Segoe UI", "-apple-system", "BlinkMacSystemFont", "system-ui", "Roboto", "Helvetica Neue", "sans-serif"],
       },
       animation: {
         float: "float 6s ease-in-out infinite",

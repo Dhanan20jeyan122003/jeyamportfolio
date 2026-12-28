@@ -1,41 +1,77 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useChatStore } from "@/store/chatStore";
+import { GITHUB_URL, LINKEDIN_URL, RESUME_URL } from "@/lib/portfolioData";
 
+const LINKS = [
+  { id: "work", label: "Work" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
+];
+const NAME = "Dhananjeyan".split("");
+
+/** Sticky glass nav with a scroll-spy pill (driven by SiteEffects) and a full-screen mobile menu. */
 export default function Nav() {
-  const toggleChat = useChatStore((state) => state.toggleChat);
+  const setChatOpen = useChatStore((s) => s.setIsOpen);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("menu-open", menuOpen);
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const mq = window.matchMedia("(min-width: 761px)");
+    const onWide = (e: MediaQueryListEvent) => e.matches && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    mq.addEventListener?.("change", onWide);
+    return () => { window.removeEventListener("keydown", onKey); mq.removeEventListener?.("change", onWide); };
+  }, [menuOpen]);
 
   return (
-    <nav aria-label="Main navigation" className="flex items-center justify-between py-5 px-10 sticky top-0 z-30 bg-paper/70 backdrop-blur-md border-b border-line">
-      <div className="font-grotesk font-bold text-xl">
-        <a href="/" aria-label="Dhananjeyan M - Home">
-          Dhananjeyan<span className="text-coral">.</span>
+    <>
+      <nav className="nav" id="nav" aria-label="Main navigation">
+        <a className="logo" href="#top" aria-label="Dhananjeyan M - Home">
+          {NAME.map((ch, i) => <span key={i} className="ch" style={{ "--i": i } as React.CSSProperties}>{ch}</span>)}
+          <span className="dot">.</span>
         </a>
+        <ul className="links" id="links">
+          <li className="ind" id="navInd" aria-hidden="true" />
+          {LINKS.map((l) => (
+            <li key={l.id}><a href={`#${l.id}`} data-sec={l.id} aria-label={`${l.label} — Dhananjeyan M`}>{l.label}</a></li>
+          ))}
+        </ul>
+        <div className="nav-actions">
+          <button className="ask" onClick={() => { setMenuOpen(false); setChatOpen(true); }} aria-label="Ask Studio Orb, the AI assistant">
+            <span className="pulse" />
+            <span>Ask<span className="ask-the"> the</span> AI</span>
+          </button>
+          <button
+            className="burger"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="sheet"
+          >
+            <span /><span />
+          </button>
+        </div>
+      </nav>
+
+      <div className="sheet" id="sheet" aria-hidden={!menuOpen}>
+        <nav className="sheet-links" aria-label="Mobile navigation">
+          {LINKS.map((l, i) => (
+            <a key={l.id} href={`#${l.id}`} style={{ "--i": i } as React.CSSProperties} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
+              <span>{String(i + 1).padStart(2, "0")}</span>{l.label}
+            </a>
+          ))}
+        </nav>
+        <div className="sheet-foot" style={{ "--i": 4 } as React.CSSProperties}>
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" tabIndex={menuOpen ? 0 : -1}>GitHub ↗</a>
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" tabIndex={menuOpen ? 0 : -1}>LinkedIn ↗</a>
+          <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" tabIndex={menuOpen ? 0 : -1}>Resume ↗</a>
+        </div>
       </div>
-      <ul className="hidden md:flex items-center gap-8 list-none">
-        <li>
-          <a href="#work" aria-label="Selected Work by Dhananjeyan M" className="text-ink text-sm font-medium hover:text-violet transition-colors">
-            Work
-          </a>
-        </li>
-        <li>
-          <a href="#about" aria-label="About Dhananjeyan M" className="text-ink text-sm font-medium hover:text-violet transition-colors">
-            About
-          </a>
-        </li>
-        <li>
-          <a href="#contact" aria-label="Contact Dhananjeyan M" className="text-ink text-sm font-medium hover:text-violet transition-colors">
-            Contact
-          </a>
-        </li>
-      </ul>
-      <button
-        onClick={toggleChat}
-        aria-label="Ask Studio Orb AI Assistant"
-        className="bg-ink text-paper font-grotesk font-medium text-[13.5px] py-2.5 px-5 rounded-full flex items-center gap-2 hover:scale-105 transition-transform"
-      >
-        <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse"></span> Ask the AI
-      </button>
-    </nav>
+    </>
   );
 }

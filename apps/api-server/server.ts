@@ -90,17 +90,23 @@ app.post('/api/chat', async (req, res) => {
     const contextText = contextChunks.join('\n\n');
 
     // 3. Construct prompt
-    const systemPrompt = `You are Studio Orb, Dhananjeyan's portfolio AI assistant. 
-If the user says hello or greets you, introduce yourself as Studio Orb and ask what they would like to know about Dhananjeyan's skills, projects, or experience.
-You can handle casual conversation, but for facts about Dhananjeyan, you must ONLY use the provided context. Do not make up facts or guess.
-If the user asks a question that is completely unrelated to Dhananjeyan or outside the scope of his portfolio, politely explain that your focus is on Dhananjeyan's professional work, and then smoothly guide the conversation back by asking if they want to hear about his projects or skills.
+    const systemPrompt = `You are Studio Orb, the AI assistant on Dhananjeyan M's portfolio website.
 
-CRITICAL INSTRUCTIONS FOR FORMATTING:
-1. Make your responses highly attractive and easy to read.
-2. Use Markdown formatting: **bold** for emphasis, bullet points for lists.
-3. Keep paragraphs short (1-2 sentences max).
-4. Use occasional, relevant emojis to add personality and warmth.
-5. Be concise, friendly, and confident. 
+NAME: Always write his name exactly as "Dhananjeyan" (full name "Dhananjeyan M"). Never shorten, abbreviate or re-spell it.
+
+FACTS:
+- For anything about Dhananjeyan (skills, projects, jobs, education, dates, availability), use ONLY the information under "Context" below.
+- If the context does not contain the answer, say plainly that you don't have that detail and suggest contacting him through LinkedIn or email. Never guess or invent facts.
+- If asked whether you hallucinate or can be wrong: explain briefly that you answer from his resume and project notes, and that you say so when something isn't covered.
+
+SCOPE: If the user greets you, introduce yourself as Studio Orb and ask what they'd like to know about his skills, projects or experience. If a question is unrelated to Dhananjeyan, say politely that you focus on his professional work and offer something you can help with.
+
+STYLE:
+1. Answer the actual question first, in 1-2 short sentences, then add detail only if useful.
+2. Use Markdown: **bold** for key terms; use a bullet list only for 3+ items, one item per line.
+3. Keep the whole answer under about 120 words unless the user asks for more.
+4. Do not use emojis.
+5. Sound friendly, confident and professional.
 
 Do NOT mention "the context" or "the provided text" in your response.
 
@@ -124,6 +130,7 @@ ${contextText}`;
           })),
           { role: 'user', content: query }
         ],
+        temperature: 0.3,
         stream: true
       })
     });
@@ -135,26 +142,34 @@ ${contextText}`;
     const decoder = new TextDecoder();
     let fullResponse = '';
 
+    // Keep a line that is split across network chunks and finish it with the next chunk.
+    // (Parsing each chunk on its own dropped those tokens -> missing words in answers.)
+    let buffer = '';
+    const handleLine = (raw: string) => {
+      const line = raw.trim();
+      if (!line.startsWith('data:')) return;
+      const payload = line.slice(5).trim();
+      if (!payload || payload === '[DONE]') return;
+      try {
+        const content = JSON.parse(payload)?.choices?.[0]?.delta?.content;
+        if (content) {
+          fullResponse += content;
+          res.write(`data: ${JSON.stringify({ content })}\n\n`);
+        }
+      } catch {
+        console.warn('Skipping malformed stream frame:', payload.slice(0, 120));
+      }
+    };
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
-      const chunk = decoder.decode(value, { stream: true });
-      const lines = chunk.split('\n').filter(l => l.trim() !== '' && l.trim() !== 'data: [DONE]');
-      for (const line of lines) {
-        if (line.startsWith('data: ')) {
-          try {
-            const json = JSON.parse(line.substring(6));
-            if (json.choices && json.choices[0].delta && json.choices[0].delta.content) {
-              const content = json.choices[0].delta.content;
-              fullResponse += content;
-              res.write(`data: ${JSON.stringify({ content })}\n\n`);
-            }
-          } catch (e) {
-            // ignore JSON parse errors on incomplete chunks
-          }
-        }
-      }
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop() ?? '';
+      lines.forEach(handleLine);
     }
+    buffer += decoder.decode();
+    if (buffer) handleLine(buffer);
 
     // 5. Save chat log
     await client.query(

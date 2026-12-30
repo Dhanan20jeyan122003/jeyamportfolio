@@ -62,7 +62,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "orb", cat: "ai", catLabel: "AI / ML", featured: true, visual: "chat",
-    title: "Personal Assistant — AI Portfolio",
+    title: "Dhananjeyan's AI Assistant — Portfolio",
     desc: "This very site: a portfolio with a built-in AI assistant that answers questions about my work, live.",
     stack: ["Next.js", "RAG", "pgvector", "Groq"], grad: "linear-gradient(135deg,#5C3FE0 0%,#7C5CFF 45%,#FF4D6D 110%)", accent: "#7C5CFF",
     repo: `${GITHUB_URL}/jeyamportfolio`,

@@ -88,7 +88,7 @@ export default function StructuredData() {
       '@id': `${baseUrl}/#person`,
     },
     description:
-      'Official interactive portfolio of Dhananjeyan M featuring his RAG-powered personal assistant, full-stack projects, and engineering experience.',
+      'Official interactive portfolio of Dhananjeyan M featuring his RAG-powered AI assistant, full-stack projects, and engineering experience.',
     inLanguage: 'en-US',
   };
 

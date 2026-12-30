@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s | Dhananjeyan M",
   },
   description:
-    "Official portfolio of Dhananjeyan M — Junior Software Engineer & AI Engineer with expertise in Java, React.js, Spring Boot, and Generative AI (LLMs, Ollama, RAG). Interactive showcase with a custom AI personal assistant.",
+    "Official portfolio of Dhananjeyan M — Junior Software Engineer & AI Engineer with expertise in Java, React.js, Spring Boot, and Generative AI (LLMs, Ollama, RAG). Interactive showcase with a custom AI assistant.",
   keywords: [
     "Dhananjeyan M",
     "Dhananjeyan",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     "React Developer",
     "Spring Boot Developer",
     "RAG AI Assistant",
-    "Dhananjeyan's Personal Assistant",
+    "Dhananjeyan's AI Assistant",
     "Electronics and Communication Engineering graduate",
     "Tamil Nadu developer"
   ],
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Dhananjeyan M | AI-Powered Portfolio & Software Engineer",
     description:
-      "Explore the interactive portfolio of Dhananjeyan M featuring his RAG-powered personal assistant, full-stack projects, and machine learning models.",
+      "Explore the interactive portfolio of Dhananjeyan M featuring his RAG-powered AI assistant, full-stack projects, and machine learning models.",
     url: siteUrl,
     siteName: "Dhananjeyan M Portfolio",
     images: [
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Dhananjeyan M | AI-Powered Portfolio",
     description:
-      "Official portfolio of Dhananjeyan M — Junior Software Engineer & AI Engineer with an interactive AI personal assistant.",
+      "Official portfolio of Dhananjeyan M — Junior Software Engineer & AI Engineer with his interactive AI assistant.",
     images: ["/profile.png"],
     creator: "@Dhanan20jeyan122003",
   },

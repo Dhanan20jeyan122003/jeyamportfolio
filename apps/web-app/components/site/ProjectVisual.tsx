@@ -51,7 +51,7 @@ function Visual({ kind }: { kind: V }) {
     case "chat":
       return (
         <div className="glass chatv">
-          <div className="chatv-top"><span className="mono live">personal assistant · online</span><span className="cv-orb" /></div>
+          <div className="chatv-top"><span className="mono live">ai assistant · online</span><span className="cv-orb" /></div>
           <div className="cv-msg cv-user">what are his top skills?</div>
           <div className="cv-src"><span>resume</span><span>skills</span><span>projects</span></div>
           <div className="cv-slot">

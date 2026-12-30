@@ -56,7 +56,7 @@ function MessageBubble({ msg, streaming }: { msg: Message; streaming: boolean })
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{msg.content}</ReactMarkdown>
           </div>
         ) : (
-          <span className="ctyping" aria-label="Dhananjeyan's Personal Assistant is typing"><i /><i /><i /></span>
+          <span className="ctyping" aria-label="Dhananjeyan's AI Assistant is typing"><i /><i /><i /></span>
         )}
         {!isUser && msg.content && !streaming && (
           <button className="ccopy" onClick={copy} aria-label="Copy answer">
@@ -195,7 +195,7 @@ export default function ChatPanel() {
   return (
     <>
       {/* floating launcher */}
-      <button className={`orb-launch${isOpen ? " is-hidden" : ""}`} onClick={() => setIsOpen(true)} aria-label="Open Dhananjeyan's Personal Assistant" data-cursor="Ask">
+      <button className={`orb-launch${isOpen ? " is-hidden" : ""}`} onClick={() => setIsOpen(true)} aria-label="Open Dhananjeyan's AI Assistant" data-cursor="Ask">
         <span className="ol-ring" aria-hidden="true" />
         <span className="ol-orb" aria-hidden="true" />
         <span className="ol-tip">Ask me anything</span>
@@ -209,7 +209,7 @@ export default function ChatPanel() {
               className="chat"
               role="dialog"
               aria-modal="false"
-              aria-label="Dhananjeyan's Personal Assistant"
+              aria-label="Dhananjeyan's AI Assistant"
               initial={phone ? { y: "100%" } : { opacity: 0, y: 40, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={phone ? { y: "100%", transition: { duration: 0.3 } } : { opacity: 0, y: 30, scale: 0.94, transition: { duration: 0.2 } }}
@@ -222,7 +222,7 @@ export default function ChatPanel() {
                 <div className="ch-id">
                   <span className="ch-orb" aria-hidden="true" />
                   <div>
-                    <h3>Dhananjeyan&apos;s Personal Assistant</h3>
+                    <h3>Dhananjeyan&apos;s AI Assistant</h3>
                     <p><i className={isStreaming ? "busy" : ""} />{isStreaming ? "thinking…" : "online · answers from his resume"}</p>
                   </div>
                 </div>
@@ -239,7 +239,7 @@ export default function ChatPanel() {
                   <div className="cwelcome">
                     <motion.div className="cw-orb" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ ...spring, delay: 0.05 }} aria-hidden="true" />
                     <motion.h4 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }}>
-                      Hi, I&apos;m <span>Dhananjeyan&apos;s Personal Assistant</span>.
+                      Hi, I&apos;m <span>Dhananjeyan&apos;s AI Assistant</span>.
                     </motion.h4>
                     <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }}>
                       Ask me anything about his work, skills, projects or experience.
@@ -289,7 +289,7 @@ export default function ChatPanel() {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
                   placeholder="Ask about skills, projects, experience…"
-                  aria-label="Message Dhananjeyan's Personal Assistant"
+                  aria-label="Message Dhananjeyan's AI Assistant"
                   maxLength={500}
                 />
                 {isStreaming ? (

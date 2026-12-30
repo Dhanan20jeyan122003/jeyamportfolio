@@ -72,7 +72,7 @@ export default async function Image() {
               fontWeight: 600,
             }}
           >
-            AI PERSONAL ASSISTANT
+            AI ASSISTANT
           </div>
         </div>
 

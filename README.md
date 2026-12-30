@@ -1,6 +1,6 @@
 <div align="center">
   <h1>✨ Dhananjeyan's AI-Powered Portfolio ✨</h1>
-  <p>A modern, highly interactive portfolio featuring <b>Dhananjeyan's Personal Assistant</b>—a custom Agentic AI assistant powered by Retrieval-Augmented Generation (RAG).</p>
+  <p>A modern, highly interactive portfolio featuring <b>Dhananjeyan's AI Assistant</b>—a custom Agentic AI assistant powered by Retrieval-Augmented Generation (RAG).</p>
 
   ![Next.js](https://img.shields.io/badge/Next.js-black?style=for-the-badge&logo=next.js&logoColor=white)
   ![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
@@ -11,14 +11,14 @@
 ---
 
 ## 🚀 About the Project
-This is not just a static portfolio website. It acts as an interactive resume and showcase, featuring an embedded AI assistant named **Dhananjeyan's Personal Assistant**. Visitors can chat with the AI to ask questions about my skills, work experience, and past projects. 
+This is not just a static portfolio website. It acts as an interactive resume and showcase, featuring an embedded AI assistant named **Dhananjeyan's AI Assistant**. Visitors can chat with the AI to ask questions about my skills, work experience, and past projects. 
 
 The AI is powered by **RAG (Retrieval-Augmented Generation)**, meaning it directly reads and references my actual PDF resume securely stored in a vector database, guaranteeing accurate and hallucination-free answers about my professional background!
 
 ---
 
 ## 🌟 Key Features
-- **🤖 Dhananjeyan's Personal Assistant:** A custom-styled, interactive chat interface built into the portfolio.
+- **🤖 Dhananjeyan's AI Assistant:** A custom-styled, interactive chat interface built into the portfolio.
 - **📚 RAG-Powered Knowledge:** Automatically parses and vectorizes a PDF resume into chunks for semantic search.
 - **⚡ Ultra-Fast Inference:** Utilizes **Groq** for lightning-fast LLM responses and **Cohere** for high-quality text embeddings.
 - **🎨 Modern UI/UX:** Built with Tailwind CSS, featuring glassmorphism, dynamic gradients, and smooth Framer Motion animations.

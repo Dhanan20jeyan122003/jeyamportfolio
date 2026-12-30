@@ -3,7 +3,7 @@
 export const GITHUB_URL = "https://github.com/Dhanan20jeyan122003";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/dhananjeyan-m-837139217/";
 export const EMAIL = "kmayan1967@gmail.com";
-export const RESUME_URL = "/Resume_.pdf?v=2026-12";
+export const RESUME_URL = "/Resume_.pdf?v=2026-12-30";
 
 export const ROLES = ["AI Engineer", "Full-stack Developer", "Java & Spring Boot Dev", "GenAI Builder"];
 

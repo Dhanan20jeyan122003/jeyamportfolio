@@ -72,7 +72,7 @@ export default async function Image() {
               fontWeight: 600,
             }}
           >
-            STUDIO ORB AI ASSISTANT
+            AI PERSONAL ASSISTANT
           </div>
         </div>
 

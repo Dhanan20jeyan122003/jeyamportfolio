@@ -42,7 +42,7 @@ export default function Nav() {
           ))}
         </ul>
         <div className="nav-actions">
-          <button className="ask" onClick={() => { setMenuOpen(false); setChatOpen(true); }} aria-label="Ask Studio Orb, the AI assistant">
+          <button className="ask" onClick={() => { setMenuOpen(false); setChatOpen(true); }} aria-label="Ask Dhananjeyan's Personal Assistant">
             <span className="pulse" />
             <span>Ask<span className="ask-the"> the</span> AI</span>
           </button>
